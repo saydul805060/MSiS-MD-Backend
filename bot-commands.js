@@ -1,147 +1,75 @@
 const PREFIX = ".";
 const BOT_NAME = "MSiS-MD";
-const OWNER_NAME = "MSiS-MD OWNER";
+const OWNER_NAME = process.env.OWNER_NAME || "MSiS-MD OWNER";
 const MODE = "public";
 
-// Command registry
 export const COMMANDS = {
-  main: [
-    "bot", "uptime", "owner", "alive",
-    "ping", "ping2", "menu", "help"
-  ],
-
-  ai: [
-    "chatgpt", "chatgpt1", "chatgpt2", "chatgpt3",
-    "chatgpt4", "chatgptplus", "gpt", "gpt35",
-    "gpt4", "gpt4o", "gpt4omini", "claude",
-    "claude1", "claude2", "claude3", "claude35",
-    "claude4", "claudeopus", "gemini", "gemini1",
-    "gemini2", "gemini3", "geminipro", "geminiflash",
-    "geminiultra", "grok", "grok1", "grok2",
-    "grok3", "grok4", "deepseek", "deepseekv3",
-    "deepseekr1", "deepseekcoder", "codegpt",
-    "claudecode", "claudecoder", "copilot",
-    "blackbox", "llama", "llama2", "llama3",
-    "mistral", "mixtral", "qwen", "phi4",
-    "bard", "kimi", "perplexity", "askai",
-    "brain", "think", "mathgpt", "math"
-  ],
-
-  tools: [
-    "remini", "blur", "happy", "heart", "angry",
-    "sad", "shy", "moon", "confused", "fancy",
-    "removebg", "ss", "hashtag", "unblur",
-    "calculator", "grammar", "spellcheck",
-    "correct", "proofread"
-  ],
-
-  anime: [
-    "waifu", "neko", "kitsune", "husbando",
-    "animegirl", "animeboy", "catgirl", "foxgirl",
-    "kawaii", "otaku", "manga", "cosplay",
-    "fantasy", "warrior", "samurai", "ninja",
-    "demon", "angel", "vampire", "elf",
-    "princess", "prince", "chibi", "idol",
-    "gamer", "cyberpunk", "aesthetic", "dragon"
-  ],
-
-  download: [
-    "apk", "play", "video", "song", "drama",
-    "cartoon", "movie", "gitdl", "pinterestdl",
-    "twitter", "threads", "soundcloud", "spotifyinfo",
-    "webtoon", "tiktok", "ttaudio", "fb",
-    "tiktokphoto", "tts"
-  ],
-
-  search: [
-    "yts", "img", "pinterestimg", "lyrics",
-    "amazon", "fbsearch", "appstore", "playstore",
-    "spotify", "ytmusic", "ytalbum", "google",
-    "recipe", "anilist", "weather"
-  ],
-
-  group: [
-    "vote", "gstatus", "unmute", "mute",
-    "tagall", "kick", "promote", "demote",
-    "gcpp", "revoke", "link", "ginfo",
-    "updategdesc", "updategname", "poll",
-    "newgc", "invite", "tag", "requests",
-    "accept", "reject", "add"
-  ],
-
-  settings: [
-    "welcome", "goodbye", "setwelcome", "setgoodbye",
-    "banlist", "ban", "unban", "sudo",
-    "delsudo", "listsudo", "antiedit", "autoread",
-    "antilink", "antidelete", "autoreact",
-    "anticall", "autotyping", "online", "mode",
-    "prefix", "botname", "ownername", "description",
-    "settings"
-  ],
-
-  utility: [
-    "msg", "binary", "dbinary", "base64",
-    "unbase64", "urlencode", "urldecode",
-    "timenow", "date", "url", "calculate",
-    "readmore"
-  ],
-
-  fun: [
-    "ringtone", "compatibility", "aura", "roast",
-    "8ball", "compliment", "lovetest", "emoji",
-    "quote", "ship", "breakup", "propose",
-    "crush", "roll", "coinflip", "flip",
-    "pick", "rate", "joke", "truth", "dare",
-    "fact", "character", "repeat", "numbergame"
-  ],
-
-  respect: [
-    "respect", "salute", "salam", "adab",
-    "jazakallah", "shukria", "thankyou", "sorry",
-    "maafi", "izzat", "mashallah", "subhanallah",
-    "congratulations", "mubarak", "legend",
-    "hero", "champion", "king", "queen"
-  ],
-
-  sticker: [
-    "take", "sticker"
-  ],
-
-  information: [
-    "praytime", "news", "weather"
-  ]
+  tools: ["remini","blur","happy","heart","angry","sad","shy","moon","confused","fancy","removebg","ss","hashtag","unblur"],
+  ai: ["chatgpt","chatgpt1","chatgpt2","chatgpt3","chatgpt4","chatgptplus","gpt","gpt35","gpt4","gpt4o","gpt4omini","claude","claude1","claude2","claude3","claude35","claude4","claudeopus","gemini","gemini1","gemini2","gemini3","geminipro","geminiflash","geminiultra","grok","grok1","grok2","grok3","grok4","deepseek","deepseekv3","deepseekr1","deepseekcoder","codegpt","claudecode","claudecoder","copilot","blackbox","llama","llama2","llama3","mistral","mixtral","qwen","phi4","bard","kimi","perplexity","askai","brain","think","mathgpt","math","islamic","grammar","proofread"],
+  anime: ["waifu","neko","kitsune","husbando","animegirl","animeboy","catgirl","foxgirl","kawaii","otaku","manga","cosplay","schoolgirl","maid","uniform","fantasy","warrior","samurai","ninja","magical","demon","angel","vampire","elf","princess","chibi","idol","gamer","cyberpunk","aesthetic","spring","summer","autumn","winter","rain","snow","sunset","ocean","forest","flower","dragon","creature"],
+  misc: ["vv3"],
+  owner: ["vv","block","unblock","blocklist","sahil","pair","leave","hidetag","ik","fullpp","countx","count"],
+  download: ["autodownload","apk","play","video","song","drama","cartoon","movie","mega","gitdl","pinterestdl","twitter","threads","soundcloud","spotifyalbum","spotifyinfo","webtoon","tiktok","ttaudio","fb","tiktokphoto","tts","tt","instagram","mediafire","tgsticker"],
+  main: ["bot","uptime","owner","alive","ping","ping2","menu","help"],
+  boydp: Array.from({length:22},(_,i)=>`boydp${i+1}`),
+  whatsapp: ["cid"],
+  other: ["weather","getpp"],
+  group: ["chreact","vote","gstatus","unmute","mute","tagall","kick","promote","demote","gcpp","revoke","link","ginfo","updategdesc","updategname","poll","out","newgc","end","join","invite","tag","acceptall","rejectall","requests","accept","reject","add","gstatus2"],
+  image: ["couplepp","pies","dewatermark"],
+  downloader: ["instagram","mediafire"],
+  admin: ["del"],
+  search: ["yts","img","pinterestimg","lyrics","amazon","fbsearch","appstore","playstore","spotify","spotifyweb","spotifyplaylist","ytmusic","ytalbum","soundcloud","cookpad","recipe","manga","anilist","google"],
+  fun: ["ringtone","compatibility","aura","roast","8ball","compliment","lovetest","emoji","quote","bacha","bachi","ship","breakup","husband","wife","propose","crush","kiss2","roll","coinflip","flip","pick","shapar","rate","joke","truth","dare","fact","pickupline","character","repeat","send"],
+  funtext: ["love","missyou","goodmorning","goodnight","sorrytext","thankstext","friendship","comedytext","sadtext","romantictext"],
+  news: ["news","latestnews"],
+  girldp: Array.from({length:22},(_,i)=>`girldp${i+1}`),
+  maker: ["iphonechat"],
+  settings: ["statuslike","antistatus","botdp","welcome","goodbye","setwelcome","setgoodbye","banlist","ban","unban","sudo","delsudo","listsudo","antiedit","editpath","autoread","antilink","antidelete","recording","statusview","autoreact","anticall","anticallmsg","adminaction","autotyping","online","mode","prefix","botname","ownername","ownernumber","description","stickername","delpath","reactemojis","owneremojis","settings"],
+  utility: ["msg","rcolor","binary","dbinary","base64","unbase64","urlencode","urldecode","timenow","date","url"],
+  convert: ["npm","readmore"],
+  information: ["praytime"],
+  respect: ["respect","salute","salam","adab","jazakallah","shukria","thankyou","sorry","maafi","izzat","mashallah","subhanallah","congratulations","mubarak","legend","hero","champion","king","queen"],
+  sticker: ["take","sticker"],
+  utilities: ["calculate"],
+  unban: ["unban","unbanlist","unbanguide",...Array.from({length:48},(_,i)=>`unban${i+1}`)],
+  safe_alternatives: ["publicprofile","publicgithub","safejoke","friendlyroast","compliment","privacyhelp"]
 };
 
-// Commands that require group-admin permission
+export const COMMAND_LIST = [...new Set(Object.values(COMMANDS).flat())];
+
 const ADMIN_COMMANDS = new Set([
-  "mute", "unmute", "tagall", "kick",
-  "promote", "demote", "revoke", "updategdesc",
-  "updategname", "ban", "unban", "antilink",
-  "welcome", "goodbye"
+  "chreact","gstatus","unmute","mute","tagall","kick","promote",
+  "demote","revoke","updategdesc","updategname","out","end",
+  "acceptall","rejectall","requests","accept","reject","add","del",
+  "ban","unban","welcome","goodbye","setwelcome","setgoodbye",
+  "antilink","antidelete","antiedit"
 ]);
 
-// Owner-only commands
 const OWNER_COMMANDS = new Set([
-  "mode", "prefix", "botname", "ownername",
-  "sudo", "delsudo", "listsudo"
+  "vv","block","unblock","blocklist","sahil","pair","leave",
+  "mode","prefix","botname","ownername","ownernumber","sudo",
+  "delsudo","listsudo","botdp","description","editpath","delpath",
+  "owneremojis"
+]);
+
+const READY_HANDLERS = new Set([
+  "menu","help","ping","ping2","alive","bot","owner","count"
 ]);
 
 export function getAllCommands() {
-  return [...new Set(Object.values(COMMANDS).flat())];
+  return COMMAND_LIST;
 }
 
-export function parseCommand(message = "") {
-  if (typeof message !== "string") return null;
+export function parseCommand(message="", prefix=PREFIX) {
+  if (typeof message !== "string" || !prefix) return null;
+  const input = message.trim();
+  if (!input.startsWith(prefix)) return null;
 
-  const text = message.trim();
-  if (!text.startsWith(PREFIX)) return null;
-
-  const parts = text.slice(PREFIX.length).trim().split(/\s+/);
+  const parts = input.slice(prefix.length).trim().split(/\s+/);
   const name = (parts.shift() || "").toLowerCase();
 
   if (!/^[a-z0-9_-]{1,40}$/.test(name)) return null;
-
-  return { name, args: parts };
+  return {name,args:parts};
 }
 
 export function getMenu() {
@@ -149,32 +77,40 @@ export function getMenu() {
     `🤖 ${BOT_NAME} COMMAND MENU`,
     `Prefix: ${PREFIX}`,
     `Mode: ${MODE}`,
-    `Commands: ${getAllCommands().length}`,
+    `Registered names: ${COMMAND_LIST.length}`,
+    "Registered does not mean implemented.",
     ""
   ];
 
-  for (const [category, commands] of Object.entries(COMMANDS)) {
+  for (const [category,commands] of Object.entries(COMMANDS)) {
     lines.push(`━━ ${category.toUpperCase()} ━━`);
-    lines.push(commands.map(cmd => `${PREFIX}${cmd}`).join(" | "));
+    lines.push(commands.map(command=>PREFIX+command).join(" | "));
     lines.push("");
   }
 
   return lines.join("\n");
 }
 
-export function handleCommand(message, context = {}) {
-  const parsed = parseCommand(message);
+export function getCommandStatus(name) {
+  const command = String(name || "").toLowerCase();
+  if (!COMMAND_LIST.includes(command)) return "unknown";
+  return READY_HANDLERS.has(command)
+    ? "ready"
+    : "registered_not_implemented";
+}
+
+export function handleCommand(message,context={}) {
+  const parsed = parseCommand(message,context.prefix || PREFIX);
   if (!parsed) return null;
 
-  const { name, args } = parsed;
-  const allCommands = getAllCommands();
+  const {name} = parsed;
 
-  if (!allCommands.includes(name)) {
-    return `❌ Unknown command. Type ${PREFIX}menu`;
+  if (!COMMAND_LIST.includes(name)) {
+    return `❌ Unknown command. Type ${context.prefix || PREFIX}menu`;
   }
 
   if (OWNER_COMMANDS.has(name) && !context.isOwner) {
-    return "❌ এই কমান্ড শুধু Owner ব্যবহার করতে পারবেন।";
+    return "❌ এই কমান্ড শুধু বট Owner ব্যবহার করতে পারবেন।";
   }
 
   if (ADMIN_COMMANDS.has(name)) {
@@ -193,7 +129,7 @@ export function handleCommand(message, context = {}) {
 
     case "ping":
     case "ping2":
-      return "🏓 Pong! MSiS-MD is online.";
+      return "🏓 Pong! MSiS-MD is responding.";
 
     case "alive":
     case "bot":
@@ -202,7 +138,10 @@ export function handleCommand(message, context = {}) {
     case "owner":
       return `👑 Owner: ${OWNER_NAME}`;
 
+    case "count":
+      return `📚 Registered command names: ${COMMAND_LIST.length}`;
+
     default:
-      return `⚙️ .${name} কমান্ডটি রেজিস্ট্রি হয়েছে, কিন্তু এর কাজের ফাংশন এখনো যুক্ত করা হয়নি।`;
+      return `⚙️ .${name} তালিকায় আছে, কিন্তু এর কার্যকর ফাংশন/API এখনো সংযুক্ত হয়নি।`;
   }
-    }
+  }
