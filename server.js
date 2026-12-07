@@ -9,6 +9,8 @@ import {
   getCommandStatus
 } from "./bot-commands.js";
 
+import { getWhatsAppStatus } from "./whatsapp.js";
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -26,13 +28,9 @@ app.get("/", (req, res) => {
 });
 
 app.get("/api/health", (req, res) => {
-  res.json({
-    status: "ok",
-    ok: true
-  });
+  res.json({ status: "ok", ok: true });
 });
 
-// Command categories and total count
 app.get("/api/commands", (req, res) => {
   res.json({
     bot: "MSiS-MD",
@@ -41,14 +39,10 @@ app.get("/api/commands", (req, res) => {
   });
 });
 
-// Full command menu
 app.get("/api/menu", (req, res) => {
-  res.json({
-    menu: getMenu()
-  });
+  res.json({ menu: getMenu() });
 });
 
-// Test public bot commands
 app.post("/api/test-command", (req, res) => {
   const { message } = req.body || {};
 
@@ -70,20 +64,18 @@ app.post("/api/test-command", (req, res) => {
     });
   }
 
+  res.json({ success: true, response: result });
+});
+
+app.get("/api/command-status/:name", (req, res) => {
   res.json({
-    success: true,
-    response: result
+    command: req.params.name,
+    status: getCommandStatus(req.params.name)
   });
 });
 
-// Check whether a command has an actual handler
-app.get("/api/command-status/:name", (req, res) => {
-  const status = getCommandStatus(req.params.name);
-
-  res.json({
-    command: req.params.name,
-    status
-  });
+app.get("/api/whatsapp/status", (req, res) => {
+  res.json(getWhatsAppStatus());
 });
 
 app.get("/api/stats", (req, res) => {
@@ -96,16 +88,7 @@ app.get("/api/stats", (req, res) => {
   });
 });
 
-// WhatsApp pairing is not connected yet
 app.post("/api/pair", (req, res) => {
-  const { number } = req.body || {};
-
-  if (!number || !/^\d{8,15}$/.test(String(number))) {
-    return res.status(400).json({
-      error: "Invalid phone number"
-    });
-  }
-
   return res.status(501).json({
     error: "WhatsApp pairing is not configured yet"
   });
