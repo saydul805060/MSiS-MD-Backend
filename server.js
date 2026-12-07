@@ -22,6 +22,12 @@ app.use(express.json({ limit: "10kb" }));
 
 let totalUsers = 0;
 
+// Database environment check
+console.log(
+  "DATABASE_URL exists:",
+  Boolean(process.env.DATABASE_URL)
+);
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   connectionTimeoutMillis: 10000,
@@ -55,7 +61,10 @@ app.get("/api/db/status", async (req, res) => {
       status: "ok"
     });
   } catch (error) {
-    console.error("Database connection failed:", error.message);
+    console.error(
+      "Database connection failed:",
+      error.message
+    );
 
     res.status(503).json({
       connected: false,
@@ -80,7 +89,10 @@ app.get("/api/menu", (req, res) => {
 app.post("/api/test-command", (req, res) => {
   const { message } = req.body || {};
 
-  if (typeof message !== "string" || message.length > 1000) {
+  if (
+    typeof message !== "string" ||
+    message.length > 1000
+  ) {
     return res.status(400).json({
       error: "Invalid command message"
     });
@@ -98,7 +110,10 @@ app.post("/api/test-command", (req, res) => {
     });
   }
 
-  res.json({ success: true, response: result });
+  res.json({
+    success: true,
+    response: result
+  });
 });
 
 app.get("/api/command-status/:name", (req, res) => {
@@ -129,5 +144,7 @@ app.post("/api/pair", (req, res) => {
 });
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`MSiS-MD Backend running on port ${PORT}`);
+  console.log(
+    `MSiS-MD Backend running on port ${PORT}`
+  );
 });
