@@ -23,21 +23,33 @@ app.use(express.json({ limit: "10kb" }));
 let totalUsers = 0;
 
 // Database environment check
+const databaseUrl = process.env.DATABASE_URL;
+
 console.log(
   "DATABASE_URL exists:",
-  Boolean(process.env.DATABASE_URL)
+  Boolean(databaseUrl)
+);
+
+console.log(
+  "DATABASE_URL starts correctly:",
+  databaseUrl?.startsWith("postgresql://") ||
+  databaseUrl?.startsWith("postgres://")
 );
 
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: databaseUrl,
   connectionTimeoutMillis: 10000,
   max: 5
 });
 
 pool.on("error", (error) => {
-  console.error("PostgreSQL pool error:", error.message);
+  console.error(
+    "PostgreSQL pool error:",
+    error.message
+  );
 });
 
+// Home
 app.get("/", (req, res) => {
   res.json({
     name: "MSiS-MD Backend",
@@ -46,8 +58,12 @@ app.get("/", (req, res) => {
   });
 });
 
+// Health check
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", ok: true });
+  res.json({
+    status: "ok",
+    ok: true
+  });
 });
 
 // PostgreSQL connection test
@@ -74,6 +90,7 @@ app.get("/api/db/status", async (req, res) => {
   }
 });
 
+// Commands
 app.get("/api/commands", (req, res) => {
   res.json({
     bot: "MSiS-MD",
@@ -82,10 +99,14 @@ app.get("/api/commands", (req, res) => {
   });
 });
 
+// Menu
 app.get("/api/menu", (req, res) => {
-  res.json({ menu: getMenu() });
+  res.json({
+    menu: getMenu()
+  });
 });
 
+// Test command
 app.post("/api/test-command", (req, res) => {
   const { message } = req.body || {};
 
@@ -116,6 +137,7 @@ app.post("/api/test-command", (req, res) => {
   });
 });
 
+// Command status
 app.get("/api/command-status/:name", (req, res) => {
   res.json({
     command: req.params.name,
@@ -123,10 +145,12 @@ app.get("/api/command-status/:name", (req, res) => {
   });
 });
 
+// WhatsApp status
 app.get("/api/whatsapp/status", (req, res) => {
   res.json(getWhatsAppStatus());
 });
 
+// Statistics
 app.get("/api/stats", (req, res) => {
   res.json({
     totalUsers,
@@ -137,12 +161,14 @@ app.get("/api/stats", (req, res) => {
   });
 });
 
+// Pairing endpoint
 app.post("/api/pair", (req, res) => {
   return res.status(501).json({
     error: "WhatsApp pairing is not configured yet"
   });
 });
 
+// Start server
 app.listen(PORT, "0.0.0.0", () => {
   console.log(
     `MSiS-MD Backend running on port ${PORT}`
